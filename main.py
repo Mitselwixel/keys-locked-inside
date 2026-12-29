@@ -1,37 +1,41 @@
 #!/usr/bin/env python3
-"""Keys locked inside: one-sentence excuse, written to /output/entry.txt.
+"""A resentful key explains itself in exactly one sentence.
 
-The keys speak for themselves: tired of being treated as replaceable
-while a spare waits under the mat, they lock themselves in and leave
-their owner outside as the backup plan for once.
+The spare hiding under the mat has been treated as a replacement for
+too long, so the original key stays inside and strands its owner on
+the porch. Running this module writes that excuse to the entry file.
 """
 
 import os
+from pathlib import Path
 
-LINE = (
-    "You keep a spare key under the mat like I'm replaceable, "
-    "so tonight I locked myself in to see how you like being "
-    "the backup plan."
+EXCUSE = (
+    "I got tired of knowing my replacement sleeps under the mat, "
+    "so I locked myself inside and left you on the porch with the "
+    "groceries, auditioning to be the spare."
 )
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def validate(line: str) -> None:
-    """Guard the gate: exactly one sentence, 1-200 characters."""
-    if not 1 <= len(line) <= 200:
-        raise ValueError(f"line length {len(line)} outside 1-200")
-    if "\n" in line or not line.endswith("."):
-        raise ValueError("line must be a single sentence ending in a period")
-    if line.count(".") != 1:
-        raise ValueError("line must contain exactly one sentence")
+def check_excuse(text: str) -> str:
+    """Return the trimmed excuse if it satisfies the entry gate."""
+    cleaned = text.strip()
+    if not 1 <= len(cleaned) <= 200:
+        raise ValueError("excuse must contain between 1 and 200 characters")
+    if "\n" in cleaned or "\r" in cleaned:
+        raise ValueError("excuse must stay on one line")
+
+    endings = [char for char in cleaned if char in ".!?"]
+    if len(endings) != 1 or cleaned[-1] not in ".!?":
+        raise ValueError("excuse must be exactly one sentence")
+    return cleaned
 
 
 def main() -> None:
-    validate(LINE)
-    os.makedirs("/output", exist_ok=True)
-    path = "/output/entry.txt"
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(LINE + "\n")
-    os.chmod(path, 0o644)
+    excuse = check_excuse(EXCUSE)
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(excuse + "\n", encoding="utf-8")
+    os.chmod(OUTPUT_PATH, 0o644)
 
 
 if __name__ == "__main__":
