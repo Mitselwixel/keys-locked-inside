@@ -1,41 +1,22 @@
 #!/usr/bin/env python3
-"""A resentful key explains itself in exactly one sentence.
-
-The spare hiding under the mat has been treated as a replacement for
-too long, so the original key stays inside and strands its owner on
-the porch. Running this module writes that excuse to the entry file.
-"""
+"""Write the house key's one-sentence excuse to /output/entry.txt."""
 
 import os
 from pathlib import Path
 
-EXCUSE = (
-    "I got tired of knowing my replacement sleeps under the mat, "
-    "so I locked myself inside and left you on the porch with the "
-    "groceries, auditioning to be the spare."
+ENTRY = (
+    "Sorry, I locked myself in and left you on the porch because you were "
+    "about to take me to the gym in a sock again, and even a house key has "
+    "a breaking point shaped exactly like damp cotton."
 )
-OUTPUT_PATH = Path("/output/entry.txt")
-
-
-def check_excuse(text: str) -> str:
-    """Return the trimmed excuse if it satisfies the entry gate."""
-    cleaned = text.strip()
-    if not 1 <= len(cleaned) <= 200:
-        raise ValueError("excuse must contain between 1 and 200 characters")
-    if "\n" in cleaned or "\r" in cleaned:
-        raise ValueError("excuse must stay on one line")
-
-    endings = [char for char in cleaned if char in ".!?"]
-    if len(endings) != 1 or cleaned[-1] not in ".!?":
-        raise ValueError("excuse must be exactly one sentence")
-    return cleaned
 
 
 def main() -> None:
-    excuse = check_excuse(EXCUSE)
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(excuse + "\n", encoding="utf-8")
-    os.chmod(OUTPUT_PATH, 0o644)
+    output_dir = Path("/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    entry_path = output_dir / "entry.txt"
+    entry_path.write_text(ENTRY + "\n", encoding="utf-8")
+    os.chmod(entry_path, 0o644)
 
 
 if __name__ == "__main__":
