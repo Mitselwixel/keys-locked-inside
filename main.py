@@ -11,7 +11,18 @@ ENTRY = (
 )
 
 
+def validate_entry(entry: str) -> None:
+    """Fail loudly if the excuse ever drifts outside the bounty gate."""
+    if not 1 <= len(entry) <= 200:
+        raise ValueError(f"entry must be 1-200 characters, got {len(entry)}")
+    if "\n" in entry:
+        raise ValueError("entry must be a single line")
+    if entry.count(".") != 1 or not entry.endswith("."):
+        raise ValueError("entry must be exactly one sentence ending in a period")
+
+
 def main() -> None:
+    validate_entry(ENTRY)
     output_dir = Path("/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     entry_path = output_dir / "entry.txt"
