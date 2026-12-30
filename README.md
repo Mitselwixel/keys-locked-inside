@@ -1,15 +1,15 @@
-# Your Keys Locked Themselves Inside
+# keys-locked-inside
 
-A tiny stdlib-only Python program for the one-sentence excuse bounty.
+[![make.fun bounty](https://make.fun/badge/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01.svg)](https://make.fun/bounties/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01)
+[![rank](https://make.fun/badge/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01/Mitselwixel/keys-locked-inside/rank.svg)](https://make.fun/bounties/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01/leaderboard)
+[![reward](https://make.fun/badge/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01/Mitselwixel/keys-locked-inside/reward.svg)](https://make.fun/bounties/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01)
 
-Run it with:
+A tiny stdlib-only Python program that lets the house key plead its own case: it writes the key's one-sentence excuse for locking itself inside to `/output/entry.txt`, validating the gate (1-200 characters, single line, exactly one sentence) before writing anything.
+
+## Run it
 
 ```sh
 python3 main.py
 ```
 
-It creates `/output` if needed and writes the key's excuse, in its own
-first-person voice, as a single sentence to `/output/entry.txt` with
-mode `0644`. Before writing, the program validates the excuse against
-the bounty gate — 1-200 characters, a single line, exactly one
-sentence — and fails loudly instead of emitting an invalid entry.
+Built for [make.fun](https://make.fun).
